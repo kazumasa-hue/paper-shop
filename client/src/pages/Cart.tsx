@@ -31,7 +31,7 @@ export default function Cart() {
   useEffect(() => {
     const newTotal = cartItems.reduce((sum, item) => {
       const product = products.find(p => p.id === item.productId);
-      return sum + (product ? parseFloat(product.price as any) * item.quantity : 0);
+      return sum + (product ? parseFloat(product.basePrice as any) * item.quantity : 0);
     }, 0);
     setTotal(newTotal);
   }, [cartItems, products]);
@@ -62,7 +62,7 @@ export default function Cart() {
         return {
           productId: item.productId,
           quantity: item.quantity,
-          price: product?.price || "0",
+          price: product?.basePrice || "0",
         };
       });
 
@@ -125,12 +125,12 @@ export default function Cart() {
                     {cartItems.map((item) => {
                       const product = products.find(p => p.id === item.productId);
                       if (!product) return null;
-                      const subtotal = parseFloat(product.price as any) * item.quantity;
+                      const subtotal = parseFloat(product.basePrice as any) * item.quantity;
 
                       return (
                         <tr key={item.id} className="border-b hover:bg-gray-50">
                           <td className="px-6 py-4 text-sm">{product.name}</td>
-                          <td className="px-6 py-4 text-sm">¥{product.price}</td>
+                          <td className="px-6 py-4 text-sm">¥{product.basePrice}</td>
                           <td className="px-6 py-4">
                             <Input
                               type="number"

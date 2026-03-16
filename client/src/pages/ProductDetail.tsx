@@ -69,13 +69,16 @@ export default function ProductDetail() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {/* Product Image */}
             <div>
-              {product.imageUrl && (
+              {/* {product.imageUrl && (
                 <img
                   src={product.imageUrl}
                   alt={product.name}
                   className="w-full h-96 object-cover rounded-lg"
                 />
-              )}
+              )} */}
+              <div className="w-full h-96 bg-gray-200 rounded-lg flex items-center justify-center">
+                <span className="text-gray-400 text-lg">商品画像</span>
+              </div>
             </div>
 
             {/* Product Info */}
@@ -90,18 +93,12 @@ export default function ProductDetail() {
                 <div className="flex items-center justify-between mb-4">
                   <span className="text-lg text-gray-600">価格</span>
                   <span className="text-3xl font-bold text-blue-600">
-                    ¥{product.price}
+                    ¥{product.basePrice}
                   </span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-lg text-gray-600">在庫</span>
-                  <span className="text-lg font-semibold">
-                    {product.stock > 0 ? (
-                      <span className="text-green-600">{product.stock}個</span>
-                    ) : (
-                      <span className="text-red-600">在庫なし</span>
-                    )}
-                  </span>
+                  <span className="text-lg font-semibold text-green-600">在庫あり</span>
                 </div>
               </div>
 
@@ -112,7 +109,7 @@ export default function ProductDetail() {
                   <Input
                     type="number"
                     min="1"
-                    max={product.stock}
+                    max={999}
                     value={quantity}
                     onChange={(e) => setQuantity(Math.max(1, parseInt(e.target.value) || 1))}
                     className="w-20"
@@ -120,7 +117,7 @@ export default function ProductDetail() {
                   <Button
                     size="lg"
                     onClick={handleAddToCart}
-                    disabled={product.stock === 0 || addToCartMutation.isPending}
+                    disabled={addToCartMutation.isPending}
                     className="flex-1"
                   >
                     <ShoppingCart className="w-5 h-5 mr-2" />

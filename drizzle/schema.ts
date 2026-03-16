@@ -30,19 +30,39 @@ export type InsertUser = typeof users.$inferInsert;
  */
 export const products = mysqlTable("products", {
   id: int("id").autoincrement().primaryKey(),
-  sku: varchar("sku", { length: 100 }).notNull().unique(),
+  sku: varchar("sku", { length: 50 }).notNull().unique(),
   name: varchar("name", { length: 255 }).notNull(),
   description: text("description"),
+  basePrice: decimal("basePrice", { precision: 15, scale: 2 }).notNull(),
   category: varchar("category", { length: 100 }),
-  price: decimal("price", { precision: 10, scale: 2 }).notNull(),
-  stock: int("stock").default(0).notNull(),
-  imageUrl: text("imageUrl"),
+  usage: varchar("usage", { length: 100 }),
+  color: varchar("color", { length: 100 }),
+  texture: varchar("texture", { length: 100 }),
+  environmentalCertification: varchar("environmentalCertification", { length: 100 }),
+  isActive: int("isActive").default(1),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });
 
 export type Product = typeof products.$inferSelect;
 export type InsertProduct = typeof products.$inferInsert;
+
+// Helper type for API responses
+export type ProductResponse = {
+  id: number;
+  sku: string;
+  name: string;
+  description: string | null;
+  price: string; // basePrice as string for API
+  category: string | null;
+  usage: string | null;
+  color: string | null;
+  texture: string | null;
+  environmentalCertification: string | null;
+  imageUrl: string | null;
+  createdAt: Date;
+  updatedAt: Date;
+};
 
 /**
  * Cart items table - stores shopping cart items
@@ -87,3 +107,8 @@ export const orderItems = mysqlTable("order_items", {
 
 export type OrderItem = typeof orderItems.$inferSelect;
 export type InsertOrderItem = typeof orderItems.$inferInsert;
+
+// Cart item with product details
+export type CartItemWithProduct = CartItem & {
+  product?: Product;
+};
