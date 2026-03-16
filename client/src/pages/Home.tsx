@@ -12,21 +12,19 @@ export default function Home() {
       {/* Navigation */}
       <nav className="border-b bg-white sticky top-0 z-50">
         <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-          <Link href="/">
-            <a className="text-2xl font-bold text-blue-600">Paper Shop</a>
+          <Link href="/" className="text-2xl font-bold text-blue-600">
+            Paper Shop
           </Link>
           <div className="flex items-center gap-4">
-            <Link href="/products">
-              <a className="text-gray-600 hover:text-gray-900">商品一覧</a>
+            <Link href="/products" className="text-gray-600 hover:text-gray-900">
+              商品一覧
             </Link>
-            <Link href="/cart">
-              <a className="text-gray-600 hover:text-gray-900">
-                <ShoppingCart className="w-5 h-5" />
-              </a>
+            <Link href="/cart" className="text-gray-600 hover:text-gray-900">
+              <ShoppingCart className="w-5 h-5" />
             </Link>
             {isAuthenticated ? (
-              <Link href="/my-orders">
-                <a className="text-gray-600 hover:text-gray-900">マイページ</a>
+              <Link href="/my-orders" className="text-gray-600 hover:text-gray-900">
+                マイページ
               </Link>
             ) : (
               <a href={getLoginUrl()}>
@@ -46,11 +44,9 @@ export default function Home() {
           ノート、封筒、印刷用紙など、様々な紙製品を取り揃えています
         </p>
         <Link href="/products">
-          <a>
-            <Button size="lg" className="text-lg px-8">
-              商品を見る
-            </Button>
-          </a>
+          <Button size="lg" className="text-lg px-8">
+            商品を見る
+          </Button>
         </Link>
       </section>
 
@@ -107,11 +103,9 @@ export default function Home() {
             )}
           </p>
           {!isAuthenticated && (
-            <a href={getLoginUrl()}>
-              <Button size="lg" variant="secondary" className="text-lg px-8">
-                ログイン
-              </Button>
-            </a>
+            <Button size="lg" variant="secondary" className="text-lg px-8" onClick={() => window.location.href = getLoginUrl()}>
+              ログイン
+            </Button>
           )}
         </div>
       </section>

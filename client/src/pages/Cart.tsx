@@ -87,11 +87,11 @@ export default function Cart() {
       {/* Header */}
       <div className="bg-white border-b sticky top-0 z-40">
         <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-          <Link href="/">
-            <a className="text-2xl font-bold text-blue-600">Paper Shop</a>
+          <Link href="/" className="text-2xl font-bold text-blue-600">
+            Paper Shop
           </Link>
-          <Link href="/products">
-            <a className="text-gray-600 hover:text-gray-900">商品一覧</a>
+          <Link href="/products" className="text-gray-600 hover:text-gray-900">
+            商品一覧
           </Link>
         </div>
       </div>
@@ -103,9 +103,7 @@ export default function Cart() {
           <div className="bg-white rounded-lg shadow p-8 text-center">
             <p className="text-gray-600 mb-4">カートは空です</p>
             <Link href="/products">
-              <a>
-                <Button>商品を見る</Button>
-              </a>
+              <Button>商品を見る</Button>
             </Link>
           </div>
         ) : (

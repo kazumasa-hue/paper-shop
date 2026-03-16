@@ -56,15 +56,15 @@ export default function MyOrders() {
       {/* Header */}
       <div className="bg-white border-b sticky top-0 z-40">
         <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-          <Link href="/">
-            <a className="text-2xl font-bold text-blue-600">Paper Shop</a>
+          <Link href="/" className="text-2xl font-bold text-blue-600">
+            Paper Shop
           </Link>
           <div className="flex items-center gap-4">
-            <Link href="/products">
-              <a className="text-gray-600 hover:text-gray-900">商品一覧</a>
+            <Link href="/products" className="text-gray-600 hover:text-gray-900">
+              商品一覧
             </Link>
-            <Link href="/cart">
-              <a className="text-gray-600 hover:text-gray-900">カート</a>
+            <Link href="/cart" className="text-gray-600 hover:text-gray-900">
+              カート
             </Link>
           </div>
         </div>

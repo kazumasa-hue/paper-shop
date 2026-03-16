@@ -19,8 +19,8 @@ export default function ProductList() {
       {/* Header */}
       <div className="bg-white border-b sticky top-0 z-40">
         <div className="max-w-6xl mx-auto px-4 py-4">
-          <Link href="/">
-            <a className="text-2xl font-bold text-blue-600">Paper Shop</a>
+          <Link href="/" className="text-2xl font-bold text-blue-600">
+            Paper Shop
           </Link>
         </div>
       </div>
@@ -89,12 +89,10 @@ export default function ProductList() {
                       在庫: {product.stock}
                     </span>
                   </div>
-                  <Link href={`/products/${product.id}`}>
-                    <a className="w-full">
-                      <Button className="w-full" variant="outline">
-                        詳細を見る
-                      </Button>
-                    </a>
+                  <Link href={`/products/${product.id}`} className="w-full">
+                    <Button className="w-full" variant="outline">
+                      詳細を見る
+                    </Button>
                   </Link>
                 </div>
               </div>

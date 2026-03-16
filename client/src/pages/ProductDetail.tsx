@@ -55,11 +55,11 @@ export default function ProductDetail() {
       {/* Header */}
       <div className="bg-white border-b sticky top-0 z-40">
         <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-          <Link href="/">
-            <a className="text-2xl font-bold text-blue-600">Paper Shop</a>
+          <Link href="/" className="text-2xl font-bold text-blue-600">
+            Paper Shop
           </Link>
-          <Link href="/products">
-            <a className="text-gray-600 hover:text-gray-900">戻る</a>
+          <Link href="/products" className="text-gray-600 hover:text-gray-900">
+            戻る
           </Link>
         </div>
       </div>
